@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>creo y diseño WEB</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background:#0f172a;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(135deg,#0ea5e9,#6366f1);
+}
+
+.hero h1{
+  font-size:50px;
+  animation:fadeDown 1s ease;
+}
+
+.hero p{
+  font-size:20px;
+  animation:fadeUp 1.2s ease;
+}
+
+/* BOTON */
+.btn{
+  margin-top:20px;
+  padding:15px 30px;
+  background:#25D366;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+}
+
+/* SECCIONES */
+section{
+  padding:60px 20px;
+  text-align:center;
+}
+
+/* TARJETAS */
+.cards{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(10px);
+  margin:15px;
+  padding:25px;
+  border-radius:20px;
+  width:280px;
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-15px) scale(1.05);
+}
+
+/* IMAGEN */
+.card img{
+  width:100%;
+  border-radius:15px;
+  margin-bottom:10px;
+}
+
+/* TESTIMONIOS */
+.testimonio{
+  background:rgba(255,255,255,0.05);
+  margin:10px;
+  padding:20px;
+  border-radius:15px;
+  backdrop-filter:blur(10px);
+}
+
+/* BOTON FLOTANTE */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:30px;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(0,0,0,0.5);
+  animation:float 2s infinite;
+}
+
+/* ANIMACIONES */
+@keyframes fadeDown{
+  from{opacity:0; transform:translateY(-40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+/* SCROLL */
+.hidden{
+  opacity:0;
+  transform:translateY(50px);
+  transition:1s;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <h1>Impulsa tu Negocio 🚀</h1>
+  <p>Creo páginas web que generan clientes reales</p>
+  <button class="btn" onclick="contactar()">Contáctame</button>
+</div>
+
+<section class="hidden">
+  <h2>Servicios</h2>
+  <div class="cards">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f">
+      <h3>Diseño Web</h3>
+      <p>Modernos y profesionales</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d">
+      <h3>Más Clientes</h3>
+      <p>Atrae más personas a tu negocio</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216">
+      <h3>WhatsApp</h3>
+      <p>Contacto inmediato</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="hidden">
+  <h2>Resultados</h2>
+
+  <div class="testimonio">
+    <p>"Ahora vendo más gracias a mi página web"</p>
+  </div>
+
+  <div class="testimonio">
+    <p>"Mis clientes me encuentran fácil en internet"</p>
+  </div>
+
+</section>
+
+<section class="hidden">
+  <h2>Empieza Hoy</h2>
+  <button class="btn" onclick="contactar()">Quiero mi página</button>
+</section>
+
+<!-- BOTON FLOTANTE -->
+<div class="whatsapp" onclick="contactar()">💬</div>
+
+<script>
+function contactar(){
+  window.open("https://wa.me/50379409695?text=Hola%20quiero%20informaci%C3%B3n%20sobre%20la%20p%C3%A1gina%20web","_blank");
+}
+
+/* ANIMACION SCROLL */
+const hiddenElements = document.querySelectorAll('.hidden');
+
+window.addEventListener('scroll', () => {
+  hiddenElements.forEach(el => {
+    const pos = el.getBoundingClientRect().top;
+    const screen = window.innerHeight;
+
+    if(pos < screen - 100){
+      el.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
